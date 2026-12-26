@@ -11,3 +11,7 @@ function getComputerChoice (){
         return ("Scissors")
     }
 }
+
+function getHumenChoice (){
+    return prompt("Choose Rock, Paper, or Scissors");
+}
