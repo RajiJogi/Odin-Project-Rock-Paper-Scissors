@@ -1,3 +1,8 @@
+var humenScore = 0;
+var computerScore = 0;
+
+playGame()
+
 function getComputerChoice (){
     const ran = Math.random();
 
@@ -16,10 +21,6 @@ function getHumenChoice (){
     return prompt("Choose Rock, Paper, or Scissors");
 }
 
-var humenScore = 0;
-var computerScore = 0;
-
-console.log(playRound())
 
 function playRound (){
 
@@ -33,13 +34,24 @@ function playRound (){
     }
     else if (humenChoice == "rock" && computerChoice == "scissors" || humenChoice == "paper" && computerChoice == "rock" ||humenChoice == "scissors" && computerChoice == "paper"){
         humenScore++
-        console.log("Humen Score: "+ humenScore," Computer Score "+ computerScore)
-        return ("Humen Win!")
+        return ("Humen won this round!")
     }
     else {
         computerScore++
-        console.log("Humen Score: "+ humenScore," Computer Score "+ computerScore)
-        return ("Computer Win!") 
+        return ("Computer won this round!") 
 
+    }
+}
+
+function playGame() {
+    for (i = 0 ; i < 6 ; i++){
+        console.log(playRound())
+        console.log("Humen Score: "+ humenScore," Computer Score "+ computerScore)
+    }
+    if (humenScore > computerScore){
+        console.log("Human Won!")
+    }
+    else {
+        console.log("Computer Won!")
     }
 }
